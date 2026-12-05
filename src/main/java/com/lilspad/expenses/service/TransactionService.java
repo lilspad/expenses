@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.lilspad.expenses.model.Transaction;
 import com.lilspad.expenses.repository.TransactionRepository;
+import com.lilspad.expenses.repository.TransactionRepository.MerchantTotal;
 
 import jakarta.transaction.Transactional;
 
@@ -27,6 +28,10 @@ public class TransactionService {
 
   public List<Transaction> listAll() {
     return transactions.findAll();
+  }
+
+  public List<MerchantTotal> listByMerchantTotals() {
+    return transactions.totalByMerchant();
   }
 
   public void deleteAll() {

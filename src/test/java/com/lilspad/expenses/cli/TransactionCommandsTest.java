@@ -1,6 +1,7 @@
 package com.lilspad.expenses.cli;
 
 import com.lilspad.expenses.model.Transaction;
+import com.lilspad.expenses.repository.TransactionRepository.MerchantTotal;
 import com.lilspad.expenses.service.ImportService;
 import com.lilspad.expenses.service.TransactionService;
 import org.junit.jupiter.api.Test;
@@ -71,5 +72,27 @@ class TransactionCommandsTest {
   void clear_deletesAllTransactions() {
     assertThat(commands.clear()).isEqualTo("Deleted all transactions.");
     verify(transactionService).deleteAll();
+  }
+
+  @Test
+  void listByMerchant_whenEmpty_saysSo() {
+    when(transactionService.listByMerchantTotals()).thenReturn(List.of());
+    assertThat(commands.listByMerchant()).isEqualTo("No transactions.");
+  }
+
+  @Test
+  void listByMerchant_printsOneLinePerMerchantInServiceOrder() {
+    when(transactionService.listByMerchantTotals()).thenReturn(List.of(
+        merchantTotal("Tesco", "-30.00"),
+        merchantTotal("Lidl", "-15.00")));
+
+    assertThat(commands.listByMerchant()).isEqualTo("Tesco: -30.00\nLidl: -15.00");
+  }
+
+  private static MerchantTotal merchantTotal(String merchant, String total) {
+    return new MerchantTotal() {
+      public String getMerchant() { return merchant; }
+      public BigDecimal getTotal() { return new BigDecimal(total); }
+    };
   }
 }

@@ -12,6 +12,7 @@ import org.springframework.shell.core.command.annotation.Option;
 import org.springframework.stereotype.Component;
 
 import com.lilspad.expenses.model.Transaction;
+import com.lilspad.expenses.repository.TransactionRepository.MerchantTotal;
 import com.lilspad.expenses.service.ImportService;
 import com.lilspad.expenses.service.TransactionService;
 
@@ -62,6 +63,20 @@ public class TransactionCommands {
     } catch (IOException e) {
       throw new IllegalArgumentException(e.getMessage());
     }
+  }
+
+  @Command(name = "by-merchant", description = "List the transactions categorised by merchant")
+  public String listByMerchant() {
+    List<MerchantTotal> list = transactions.listByMerchantTotals();
+    if (list.isEmpty()) {
+      return "No transactions.";
+    }
+
+    StringBuilder sb = new StringBuilder();
+    for (MerchantTotal m : list) {
+      sb.append(m.getMerchant()).append(": ").append(m.getTotal()).append("\n");
+    }
+    return sb.toString().strip();
   }
 
   @Command(name = "clear-transactions", description = "Clear all transactions")
