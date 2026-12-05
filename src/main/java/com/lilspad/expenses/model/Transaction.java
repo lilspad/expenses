@@ -16,21 +16,21 @@ public class Transaction {
   private Long id;
   private LocalDate date;
   private BigDecimal amount;
-  private String description;
+  private String merchant;
 
   protected Transaction() {};
 
-  public Transaction(LocalDate date, BigDecimal amount, String description) {
+  public Transaction(LocalDate date, BigDecimal amount, String merchant) {
     this.date = date;
     this.amount = amount;
-    this.description = description;
+    this.merchant = merchant;
   }
 
   @Override
   public String toString() {
     return String.format(
-      "Transaction[id=%d, date=%s, amount=%s, description=%s]",
-      id, date, amount, description
+      "Transaction[id=%d, date=%s, amount=%s, merchant=%s]",
+      id, date, amount, merchant
     );
   }
 
@@ -46,7 +46,7 @@ public class Transaction {
     return amount;
   }
 
-  public String getDescription() {
-    return description;
+  public String getMerchant() {
+    return merchant;
   }
 }

@@ -27,7 +27,7 @@ class TransactionServiceTest {
     Transaction saved = captor.getValue();
     assertThat(saved.getDate()).isEqualTo(LocalDate.of(2026, 11, 22));
     assertThat(saved.getAmount()).isEqualByComparingTo("-12.50");
-    assertThat(saved.getDescription()).isEqualTo("Lidl");
+    assertThat(saved.getMerchant()).isEqualTo("Lidl");
   }
 
   @Test
@@ -36,5 +36,12 @@ class TransactionServiceTest {
     when(repository.findAll()).thenReturn(List.of(t));
 
     assertThat(service.listAll()).hasSize(1);
+  }
+
+  @Test
+  void deleteAll_clearsTheRepo() {
+    service.deleteAll();
+
+    verify(repository).deleteAll();
   }
 }
