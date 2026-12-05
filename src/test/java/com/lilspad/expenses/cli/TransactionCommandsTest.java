@@ -1,6 +1,7 @@
 package com.lilspad.expenses.cli;
 
 import com.lilspad.expenses.model.Transaction;
+import com.lilspad.expenses.service.ImportService;
 import com.lilspad.expenses.service.TransactionService;
 import org.junit.jupiter.api.Test;
 
@@ -14,23 +15,24 @@ import static org.mockito.Mockito.*;
 
 class TransactionCommandsTest {
 
-  private final TransactionService service = mock(TransactionService.class);
-  private final TransactionCommands commands = new TransactionCommands(service);
+  private final TransactionService transactionService = mock(TransactionService.class);
+  private final ImportService importService = mock(ImportService.class);
+  private final TransactionCommands commands = new TransactionCommands(transactionService, importService);
 
   @Test
   void add_parsesInputsAndCallsService() {
     Transaction t = new Transaction(LocalDate.of(2026, 11, 22), new BigDecimal("-12.50"), "Tesco");
-    when(service.add(any(), any(), any())).thenReturn(t);
+    when(transactionService.add(any(), any(), any())).thenReturn(t);
 
     String out = commands.add("2026-11-22", new BigDecimal("-12.50"), "Tesco");
 
     assertThat(out).contains("Tesco");
-    verify(service).add(LocalDate.of(2026, 11, 22), new BigDecimal("-12.50"), "Tesco");
+    verify(transactionService).add(LocalDate.of(2026, 11, 22), new BigDecimal("-12.50"), "Tesco");
   }
 
   @Test
   void list_whenEmpty_saysSo() {
-    when(service.listAll()).thenReturn(List.of());
+    when(transactionService.listAll()).thenReturn(List.of());
     assertThat(commands.list()).isEqualTo("No transactions.");
   }
 }

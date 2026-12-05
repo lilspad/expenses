@@ -28,4 +28,8 @@ public class TransactionService {
   public List<Transaction> listAll() {
     return transactions.findAll();
   }
+
+  public void deleteAll() {
+    transactions.deleteAll();
+  }
 }
